@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option csharp_namespace = "BikeReservation.Grpc";
+
+package tour.bikes;
+
+service BikeReservationService {
+  rpc ReserveBikes (ReserveBikesRequest) returns (ReserveBikesReply);
+}
+
+message ReserveBikesRequest {
+  string tour_code = 1;
+  int32 bike_count = 2;
+}
+
+message ReserveBikesReply {
+  string ticket_code = 1;
+}
